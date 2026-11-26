@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOP GOP TOP UP BD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#07101f;--panel:#101e33;--card:#142844;--blue:#087cff;--cyan:#35baff;--white:#fff;--muted:#a8bbd2}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-weight:bold;border:0}
+.top{background:#040b17;padding:9px 4%;font-size:12px;color:#b9cee8;display:flex;justify-content:space-between}
+header{background:#0c1a30;padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #1b3c61}
+.logo{font-size:20px;font-weight:900;color:white}
+.logo span{color:#38baff}
+nav{display:flex;gap:18px;overflow:auto}
+nav a{font-size:13px;white-space:nowrap;color:#dceaff}
+nav a:hover{color:#38baff}
+.actions{display:flex;gap:7px}
+.btn{padding:10px 14px;border-radius:8px}
+.blue{background:linear-gradient(110deg,#087cff,#28b6ff);color:white}
+.outline{background:transparent;border:1px solid #258cff;color:white}
+.wrap{max-width:1400px;margin:auto;padding:18px}
+.hero{min-height:265px;padding:35px;border-radius:16px;background:linear-gradient(105deg,#073d82,#0b2851 55%,#06152d);border:1px solid #1c75c7;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:after{content:"💎";font-size:145px;position:absolute;right:12%;opacity:.22}
+.hero-content{position:relative;z-index:1}
+.hero small{color:#71caff;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(30px,5vw,49px);margin:14px 0}
+.hero p{color:#d1e4ff;line-height:1.7}
+.hero button{margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
+.stat{background:var(--panel);border:1px solid #1b416c;padding:15px;border-radius:11px;display:flex;align-items:center;gap:12px}
+.stat b{font-size:25px;color:#40baff}
+.stat span{font-size:12px;line-height:1.6;color:#d8e8ff}
+.section{margin-top:26px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.head h2{font-size:19px}
+.head a{font-size:12px;color:#4dbaff}
+.box{background:var(--panel);border:1px solid #1b416c;padding:16px;border-radius:12px}
+label{font-size:13px;color:#cfe3ff}
+input{width:100%;padding:13px;margin:9px 0;background:#07152a;border:1px solid #2b527c;color:white;border-radius:8px}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.product{background:var(--card);border:1px solid #204a76;border-radius:12px;padding:15px;text-align:center;transition:.2s}
+.product:hover{border-color:#42baff;transform:translateY(-3px)}
+.product .emoji{font-size:36px}
+.product h3{font-size:14px;margin:10px 0}
+.product p{font-size:11px;color:var(--muted)}
+.price{font-size:19px;color:#ffd36b;font-weight:bold;margin:10px}
+.product button{width:100%;padding:10px;border-radius:7px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.category{background:var(--panel);border:1px solid #20446c;padding:15px 5px;text-align:center;border-radius:11px}
+.category b{font-size:26px;display:block;margin-bottom:8px;color:#4ebcff}
+.category span{font-size:12px}
+.twocol{display:grid;grid-template-columns:1.3fr 1fr;gap:13px}
+.promo{background:linear-gradient(120deg,#0755a9,#101e3b);border:1px solid #277fce;border-radius:12px;padding:22px}
+.promo h2{font-size:23px;color:#8bd5ff;margin:10px 0}
+.promo p{font-size:13px;color:#d8eaff;line-height:1.6}
+.promo .emoji{font-size:42px}
+.orders{min-height:140px;text-align:center;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.servicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.service{background:var(--card);border:1px solid #21466f;border-radius:9px;padding:15px;text-align:center;font-size:12px}
+.service b{display:block;color:#4dbaff;font-size:23px;margin-bottom:7px}
+footer{margin-top:30px;padding:26px 4%;background:#081528;border-top:1px solid #20436a;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#a8bbd2;font-size:12px}
+footer strong{color:#40baff;font-size:17px}
+.bottom{display:none}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+.top{font-size:10px}
+header{padding:13px;flex-wrap:wrap}
+.logo{font-size:17px}
+nav{order:3;width:100%;gap:18px;padding:8px 0 0}
+.actions{margin-left:auto}
+.btn{padding:8px;font-size:11px}
+.wrap{padding:12px 10px 80px}
+.hero{padding:25px 18px;min-height:220px}
+.hero:after{right:1%;font-size:90px}
+.hero h1{font-size:30px}
+.hero p{max-width:250px;font-size:13px}
+.stats{grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{padding:11px 7px}
+.stat b{font-size:21px}
+.stat span{font-size:11px}
+.categories{grid-template-columns:repeat(3,1fr);gap:7px}
+.category{padding:12px 3px}
+.category span{font-size:10px}
+.category b{font-size:23px}
+.grid{gap:8px}
+.product{padding:12px 6px}
+.product h3{font-size:12px}
+.product .emoji{font-size:29px}
+.price{font-size:16px}
+.twocol{grid-template-columns:1fr}
+.servicegrid{grid-template-columns:repeat(2,1fr)}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9;background:#0b1b32;border-top:1px solid #24517f;justify-content:space-around;padding:10px 3px}
+.bottom a{text-align:center;font-size:10px;color:#d9eaff}
+.bottom b{display:block;font-size:19px;color:#42baff;margin-bottom:3px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+<span>🇧🇩 Bangladesh Free Fire Top Up Store</span>
+<span>Customer Support | Help Center</span>
+</div>
+
+<header>
+<div class="logo">💎 GOP GOP <span>TOP UP BD</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#diamond">Diamond</a>
+<a href="#membership">Membership</a>
+<a href="#offers">Offers</a>
+<a href="#recent">Recent Orders</a>
+<a href="#support">Support</a>
+</nav>
+<div class="actions">
+<button class="btn outline" onclick="alert('Login page coming soon')">Login</button>
+<button class="btn blue" onclick="alert('Register page coming soon')">Register</button>
+</div>
+</header>
+
+<main class="wrap" id="home">
+
+<section class="hero">
+<div class="hero-content">
+<small>GOP GOP GAMING STORE</small>
+<h1>FREE FIRE<br>DIAMOND TOP UP</h1>
+<p>আপনার পছন্দের Diamond Package বেছে নিন।<br>Explore Membership, Offers and More.</p>
+<button class="btn blue" onclick="document.getElementById('diamond').scrollIntoView({behavior:'smooth'})">TOP UP NOW →</button>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat"><b>💎</b><span>Diamond<br>Top Up</span></div>
+<div class="stat"><b>⚡</b><span>Easy Order<br>Process</span></div>
+<div class="stat"><b>🛡️</b><span>Secure Payment<br>Process</span></div>
+<div class="stat"><b>🎧</b><span>Customer<br>Support</span></div>
+</div>
+
+<section class="section">
+<div class="head"><h2>Explore Categories</h2><a href="#diamond">VIEW ALL →</a></div>
+<div class="categories">
+<a class="category" href="#diamond"><b>💎</b><span>Diamonds</span></a>
+<a class="category" href="#membership"><b>👑</b><span>Membership</span></a>
+<a class="category" href="#offers"><b>🎁</b><span>Special Offers</span></a>
+<a class="category" href="#membership"><b>⚡</b><span>Level Up Pass</span></a>
+<a class="category" href="#offers"><b>❤️</b><span>FF Likes</span></a>
+<a class="category" href="#offers"><b>🌏</b><span>Indonesia Server</span></a>
+</div>
+</section>
+
+<section class="section" id="diamond">
+<div class="head"><h2>💎 Free Fire Diamond Packages</h2><a href="#diamond">ALL PACKAGES →</a></div>
+<div class="box">
+<label for="uid">Enter Free Fire Player UID</label>
+<input id="uid" type="text" inputmode="numeric" placeholder="Enter your Player UID">
+<p class="muted">সঠিক UID দিয়ে প্যাকেজ নির্বাচন করুন। কখনো Free Fire Password বা OTP দেবেন না।</p>
+</div>
+<br>
+<div class="grid" id="diamonds"></div>
+</section>
+
+<section class="section" id="membership">
+<div class="head"><h2>👑 Membership & Pass</h2></div>
+<div class="grid" id="members"></div>
+</section>
+
+<section class="section" id="offers">
+<div class="head"><h2>🎁 Special Offers & Services</h2></div>
+<div class="twocol">
+<div class="promo">
+<div class="emoji">🎮 💎</div>
+<h2>Free Fire Special Offers</h2>
+<p>Explore special event packages, gift cards and more services.</p>
+<br>
+<button class="btn blue" onclick="alert('Offers will be added later')">Explore Offers</button>
+</div>
+<div class="box">
+<h3 style="margin-bottom:14px">More Services</h3>
+<div class="servicegrid">
+<div class="service"><b>❤️</b>FF Likes</div>
+<div class="service"><b>🎫</b>Gift Cards</div>
+<div class="service"><b>🌏</b>Indonesia</div>
+<div class="service"><b>🎟️</b>Promo Codes</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="recent">
+<div class="head"><h2>📦 Recent Orders</h2><a href="#recent">VIEW ALL →</a></div>
+<div class="box orders" id="recentOrders">এখনো কোনো অর্ডার নেই।</div>
+</section>
+
+<section class="section">
+<div class="head"><h2>💰 Wallet & My Account</h2></div>
+<div class="grid">
+<div class="box"><h3>💰 My Wallet</h3><p class="muted">Wallet balance: ৳0.00</p></div>
+<div class="box"><h3>👤 My Profile</h3><p class="muted">Login to view your account.</p></div>
+<div class="box"><h3>🎟️ Promo Codes</h3><p class="muted">Your promo codes will appear here.</p></div>
+<div class="box"><h3>📋 My Orders</h3><p class="muted">View your order history.</p></div>
+</div>
+</section>
+
+<section class="section" id="support">
+<div class="head"><h2>🎧 Customer Support</h2></div>
+<div class="box">
+<p>Need help with your order?</p>
+<p class="muted">Customer Support ও AI Chat Support পরে সংযুক্ত করা হবে।</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div><strong>💎 GOP GOP TOP UP BD</strong><p style="margin-top:8px">Free Fire Top Up Store · Bangladesh 🇧🇩</p></div>
+<div>Home · Diamond · Membership · Support</div>
+<div>© 2026 GOP GOP TOP UP BD</div>
+</footer>
+
+<div class="bottom">
+<a href="#home"><b>⌂</b>Home</a>
+<a href="#diamond"><b>💎</b>Top Up</a>
+<a href="#recent"><b>📦</b>Orders</a>
+<a href="#support"><b>🎧</b>Support</a>
+<a href="#home"><b>👤</b>Account</a>
+</div>
+
+<script>
+const diamondPackages=[
+["25 Diamonds","25"],["50 Diamonds","40"],
+["115 Diamonds","80"],["240 Diamonds","160"],
+["355 Diamonds","240"],["610 Diamonds","400"],
+["Weekly Membership","Price TBD"],["Monthly Membership","Price TBD"]
+];
+const memberPackages=[
+["Weekly Membership","Price TBD"],
+["Monthly Membership","Price TBD"],
+["Weekly Lite","Price TBD"],
+["Level Up Pass","Price TBD"]
+];
+function render(){
+ document.getElementById("diamonds").innerHTML=diamondPackages.slice(0,6).map((p,i)=>`
+ <div class="product">
+ <div class="emoji">💎</div><h3>${p[0]}</h3>
+ <p>Free Fire Top Up</p>
+ <div class="price">৳ ${p[1]}</div>
+ <button class="btn blue" onclick="buy(${i})">Buy Now</button>
+ </div>`).join("");
+ document.getElementById("members").innerHTML=memberPackages.map((p,i)=>`
+ <div class="product">
+ <div class="emoji">👑</div><h3>${p[0]}</h3>
+ <p>Free Fire Membership</p>
+ <div class="price">${p[1]==="Price TBD"?"Price TBD":"৳ "+p[1]}</div>
+ <button class="btn blue" onclick="alert('Membership order system coming soon')">View Package</button>
+ </div>`).join("");
+}
+function buy(i){
+ const uid=document.getElementById("uid").value.trim();
+ if(!/^[0-9]{5,20}$/.test(uid)){
+ alert("সঠিক Free Fire UID লিখুন।");
+ document.getElementById("uid").focus();
+ return;
+ }
+ alert("Package: "+diamondPackages[i][0]+"\nUID: "+uid+"\n\nOrder system পরের Backend ধাপে যুক্ত হবে।");
+}
+render();
+</script>
+</body>
+                                          </html>
+
